@@ -37,19 +37,19 @@ class RestApiCall implements ApiCall
                 ->info($this->url . '&wsfunction=' . $this->method . '&' . $payloadQueryString);
         }
 
-        curl_setopt_array($curl, [
-            CURLOPT_URL => $this->url . '&wsfunction=' . $this->method . '&' . $payloadQueryString,
-            CURLOPT_USERAGENT => 'agurz/moodle-php-sdk',
-            CURLOPT_HTTPHEADER => [
-                'Content-Type: text/plain',
-            ],
-            CURLOPT_POST => 1,
-            CURLOPT_POSTFIELDS => $payloadQueryString,
-            CURLOPT_RETURNTRANSFER => 1,
-            CURLOPT_SSL_VERIFYHOST => 2,
-            CURLOPT_SSL_VERIFYPEER => false, // see http://unitstep.net/blog/2009/05/05/using-curl-in-php-to-access-https-ssltls-protected-sites/
-            CURLOPT_CONNECTTIMEOUT => 30
-        ]);
+		curl_setopt_array($curl, [
+			CURLOPT_URL => $this->url . '&wsfunction=' . $this->method,
+			CURLOPT_USERAGENT => 'agurz/moodle-php-sdk',
+			CURLOPT_HTTPHEADER => [
+				'Content-Type: application/x-www-form-urlencoded',
+			],
+			CURLOPT_POST => 1,
+			CURLOPT_POSTFIELDS => $payloadQueryString,
+			CURLOPT_RETURNTRANSFER => 1,
+			CURLOPT_SSL_VERIFYHOST => 2,
+			CURLOPT_SSL_VERIFYPEER => false, // see http://unitstep.net/blog/2009/05/05/using-curl-in-php-to-access-https-ssltls-protected-sites/
+			CURLOPT_CONNECTTIMEOUT => 30
+		]);
 
         $response = curl_exec($curl);
 
